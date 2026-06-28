@@ -22,6 +22,8 @@ const connectDB = async () => {
 };
 connectDB();
 
+const path = require('path');
+
 // Routes
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/products', require('./routes/products'));
@@ -29,8 +31,16 @@ app.use('/api/cart', require('./routes/cart'));
 app.use('/api/orders', require('./routes/orders'));
 app.use('/api/admin', require('./routes/admin'));
 
+// Serve frontend static files
+app.use(express.static(path.join(__dirname, '../frontend/public')));
+
 // Health check
 app.get('/api/health', (req, res) => res.json({ status: 'OK', timestamp: new Date() }));
+
+// Fallback to frontend index.html
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/public/index.html'));
+});
 
 // Global error handler
 app.use((err, req, res, next) => {
