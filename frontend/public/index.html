@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ShopElite — Modern E-Commerce</title>
+<style>
+  :root {
+    --ink: #0f0f11;
+    --ink-soft: #3a3a42;
+    --ink-mute: #7a7a88;
+    --surface: #ffffff;
+    --surface-2: #f5f5f7;
+    --surface-3: #ebebef;
+    --accent: #5b4bff;
+    --accent-light: #ede9ff;
+    --accent-dark: #3d2fd4;
+    --success: #0ea76e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --border: #e2e2e8;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.05);
+    --shadow-lg: 0 16px 40px rgba(0,0,0,.12), 0 4px 16px rgba(0,0,0,.06);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-lg: 20px;
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --nav-h: 64px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--surface-2); color: var(--ink); min-height: 100vh; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    height: var(--nav-h);
+    background: rgba(255,255,255,.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; gap: 16px;
+  }
+  .nav-logo { font-size: 1.25rem; font-weight: 800; color: var(--accent); letter-spacing: -.5px; cursor: pointer; flex-shrink: 0; }
+  .nav-logo span { color: var(--ink); }
+  .nav-search { flex: 1; max-width: 420px; position: relative; }
+  .nav-search input {
+    width: 100%; padding: 8px 16px 8px 40px;
+    border: 1.5px solid var(--border); border-radius: 100px;
+    font-size: .875rem; background: var(--surface-2);
+    outline: none; transition: border-color .2s, background .2s;
+  }
+  .nav-search input:focus { border-color: var(--accent); background: var(--surface); }
+  .nav-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--ink-mute); }
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  .nav-btn {
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border-radius: 100px;
+    font-size: .8125rem; font-weight: 600; cursor: pointer;
+    border: 1.5px solid transparent; transition: all .15s;
+    white-space: nowrap;
+  }
+  .nav-btn-ghost { color: var(--ink-soft); border-color: var(--border); background: transparent; }
+  .nav-btn-ghost:hover { background: var(--surface-3); }
+  .nav-btn-primary { background: var(--accent); color: #fff; }
+  .nav-btn-primary:hover { background: var(--accent-dark); }
+  .cart-badge {
+    position: relative; display: flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border-radius: 100px; cursor: pointer;
+    background: var(--surface-3); border: 1.5px solid var(--border);
+    font-size: .8125rem; font-weight: 600; color: var(--ink-soft);
+    transition: all .15s;
+  }
+  .cart-badge:hover { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+  .badge-dot {
+    position: absolute; top: 2px; right: 2px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: .65rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ─── LAYOUT ─── */
+  main { min-height: calc(100vh - var(--nav-h)); }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .page-section { padding: 40px 0; }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(135deg, #1a1235 0%, #2d1f6e 50%, #1a2d6e 100%);
+    padding: 80px 24px; text-align: center; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 120%, rgba(91,75,255,.4) 0%, transparent 70%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+    color: #c8beff; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 100px; margin-bottom: 20px;
+  }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 900; color: #fff; line-height: 1.1; letter-spacing: -.03em; margin-bottom: 16px; }
+  .hero h1 em { font-style: normal; color: #a78bfa; }
+  .hero p { font-size: 1.0625rem; color: rgba(255,255,255,.7); margin-bottom: 32px; line-height: 1.6; }
+  .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-hero { padding: 14px 28px; border-radius: 100px; font-size: .9375rem; font-weight: 700; cursor: pointer; border: none; transition: all .2s; }
+  .btn-hero-primary { background: var(--accent); color: #fff; box-shadow: 0 0 32px rgba(91,75,255,.5); }
+  .btn-hero-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 40px rgba(91,75,255,.6); }
+  .btn-hero-outline { background: rgba(255,255,255,.1); color: #fff; border: 1.5px solid rgba(255,255,255,.3) !important; }
+  .btn-hero-outline:hover { background: rgba(255,255,255,.2); }
+
+  /* ─── SECTION HEADERS ─── */
+  .section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 24px; }
+  .section-title { font-size: 1.375rem; font-weight: 800; color: var(--ink); letter-spacing: -.025em; }
+  .section-link { font-size: .875rem; font-weight: 600; color: var(--accent); cursor: pointer; text-decoration: none; }
+  .section-link:hover { text-decoration: underline; }
+
+  /* ─── PRODUCT GRID ─── */
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+  .product-card {
+    background: var(--surface); border-radius: var(--radius); overflow: hidden;
+    border: 1.5px solid var(--border); box-shadow: var(--shadow-sm);
+    cursor: pointer; transition: transform .2s, box-shadow .2s, border-color .2s;
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+  .product-img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--surface-2); display: block; }
+  .product-img-placeholder { width: 100%; aspect-ratio: 1; background: linear-gradient(135deg, var(--surface-2) 0%, var(--surface-3) 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+  .product-body { padding: 16px; }
+  .product-category { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: 6px; }
+  .product-name { font-size: .9375rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .product-rating { display: flex; align-items: center; gap: 4px; margin-bottom: 12px; }
+  .stars { color: #f59e0b; font-size: .8rem; }
+  .rating-count { font-size: .75rem; color: var(--ink-mute); }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .product-price { display: flex; align-items: baseline; gap: 6px; }
+  .price-current { font-size: 1.125rem; font-weight: 800; color: var(--ink); }
+  .price-compare { font-size: .8125rem; color: var(--ink-mute); text-decoration: line-through; }
+  .price-badge { font-size: .7rem; font-weight: 700; background: #fef3c7; color: #92400e; padding: 2px 7px; border-radius: 100px; }
+  .add-to-cart-btn {
+    width: 36px; height: 36px; border-radius: 50%; border: none;
+    background: var(--accent); color: #fff; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem; transition: background .15s, transform .15s;
+    flex-shrink: 0;
+  }
+  .add-to-cart-btn:hover { background: var(--accent-dark); transform: scale(1.1); }
+  .stock-badge { font-size: .7rem; font-weight: 600; }
+  .stock-low { color: var(--danger); }
+  .stock-ok { color: var(--success); }
+  .out-of-stock { opacity: .5; pointer-events: none; }
+
+  /* ─── FILTERS ─── */
+  .filters-bar { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 24px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .filter-select, .filter-input {
+    padding: 7px 12px; border: 1.5px solid var(--border); border-radius: 8px;
+    font-size: .8125rem; font-family: var(--font); color: var(--ink);
+    background: var(--surface-2); outline: none; cursor: pointer;
+    transition: border-color .2s;
+  }
+  .filter-select:focus, .filter-input:focus { border-color: var(--accent); }
+  .filter-label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-mute); }
+  .results-count { font-size: .8125rem; color: var(--ink-mute); margin-left: auto; font-weight: 500; }
+
+  /* ─── CART PANEL ─── */
+  .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 200; opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+  .cart-panel {
+    position: fixed; top: 0; right: 0; bottom: 0; width: 420px; max-width: 100vw;
+    background: var(--surface); z-index: 201; transform: translateX(100%);
+    transition: transform .3s cubic-bezier(.4,0,.2,1); display: flex; flex-direction: column;
+    box-shadow: -8px 0 40px rgba(0,0,0,.15);
+  }
+  .cart-panel.open { transform: translateX(0); }
+  .cart-header { padding: 20px 24px; border-bottom: 1.5px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .cart-header h2 { font-size: 1.125rem; font-weight: 800; }
+  .close-btn { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--border); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; color: var(--ink-soft); transition: all .15s; }
+  .close-btn:hover { background: var(--surface-2); }
+  .cart-items { flex: 1; overflow-y: auto; padding: 16px 24px; }
+  .cart-item { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .cart-item-img { width: 64px; height: 64px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: var(--surface-2); }
+  .cart-item-info { flex: 1; min-width: 0; }
+  .cart-item-name { font-size: .875rem; font-weight: 600; color: var(--ink); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cart-item-price { font-size: .875rem; color: var(--accent); font-weight: 700; }
+  .qty-ctrl { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .qty-btn { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--border); background: transparent; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; font-weight: 600; transition: all .15s; }
+  .qty-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .qty-num { font-size: .875rem; font-weight: 700; min-width: 20px; text-align: center; }
+  .remove-btn { margin-left: auto; color: var(--ink-mute); cursor: pointer; font-size: .75rem; font-weight: 600; border: none; background: none; transition: color .15s; }
+  .remove-btn:hover { color: var(--danger); }
+  .cart-footer { padding: 20px 24px; border-top: 1.5px solid var(--border); flex-shrink: 0; }
+  .cart-subtotals { margin-bottom: 16px; }
+  .cart-row { display: flex; justify-content: space-between; font-size: .875rem; color: var(--ink-soft); margin-bottom: 6px; }
+  .cart-row.total { font-weight: 800; font-size: 1rem; color: var(--ink); border-top: 1.5px solid var(--border); padding-top: 10px; margin-top: 10px; }
+  .free-shipping-note { font-size: .75rem; color: var(--success); font-weight: 600; margin-bottom: 12px; }
+  .btn-full { width: 100%; padding: 14px; border-radius: 100px; font-size: .9375rem; font-weight: 700; cursor: pointer; border: none; transition: all .2s; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: var(--accent-dark); }
+  .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--ink-soft); margin-top: 8px; }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .empty-cart { text-align: center; padding: 60px 20px; color: var(--ink-mute); }
+  .empty-cart .icon { font-size: 3.5rem; margin-bottom: 16px; }
+  .empty-cart p { font-size: .9375rem; }
+
+  /* ─── AUTH MODAL ─── */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 300; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .modal { background: var(--surface); border-radius: var(--radius-lg); padding: 40px; width: 100%; max-width: 420px; box-shadow: var(--shadow-lg); }
+  .modal h2 { font-size: 1.5rem; font-weight: 900; margin-bottom: 6px; letter-spacing: -.025em; }
+  .modal p { font-size: .875rem; color: var(--ink-mute); margin-bottom: 28px; }
+  .form-group { margin-bottom: 16px; }
+  .form-label { display: block; font-size: .8125rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 6px; }
+  .form-input {
+    width: 100%; padding: 11px 14px;
+    border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    font-size: .9375rem; font-family: var(--font); color: var(--ink);
+    outline: none; transition: border-color .2s;
+  }
+  .form-input:focus { border-color: var(--accent); }
+  .form-error { font-size: .75rem; color: var(--danger); margin-top: 4px; }
+  .modal-footer { margin-top: 20px; text-align: center; font-size: .875rem; color: var(--ink-mute); }
+  .modal-footer a { color: var(--accent); font-weight: 600; cursor: pointer; text-decoration: none; }
+  .modal-footer a:hover { text-decoration: underline; }
+
+  /* ─── PRODUCT DETAIL ─── */
+  .product-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 768px) { .product-detail-grid { grid-template-columns: 1fr; } }
+  .product-detail-img { width: 100%; border-radius: var(--radius-lg); aspect-ratio: 1; object-fit: cover; border: 1.5px solid var(--border); }
+  .product-detail-info { }
+  .product-detail-category { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: 8px; }
+  .product-detail-name { font-size: 1.75rem; font-weight: 900; letter-spacing: -.03em; margin-bottom: 12px; line-height: 1.2; }
+  .product-detail-price { font-size: 2rem; font-weight: 900; color: var(--ink); margin-bottom: 20px; }
+  .product-detail-desc { font-size: .9375rem; line-height: 1.7; color: var(--ink-soft); margin-bottom: 24px; }
+  .detail-meta { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
+  .detail-meta-row { display: flex; gap: 8px; font-size: .875rem; }
+  .detail-meta-label { color: var(--ink-mute); font-weight: 600; min-width: 80px; }
+  .qty-input-row { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .qty-input { width: 80px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: .9375rem; font-weight: 700; text-align: center; outline: none; font-family: var(--font); }
+  .qty-input:focus { border-color: var(--accent); }
+  .btn-add-detail { flex: 1; padding: 14px 24px; background: var(--accent); color: #fff; border: none; border-radius: 100px; font-size: .9375rem; font-weight: 700; cursor: pointer; transition: all .2s; }
+  .btn-add-detail:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .btn-add-detail:disabled { opacity: .5; pointer-events: none; }
+
+  /* ─── ORDERS ─── */
+  .orders-list { display: flex; flex-direction: column; gap: 16px; }
+  .order-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .order-card-header { padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .order-number { font-size: .875rem; font-weight: 800; color: var(--ink); font-family: var(--mono); }
+  .order-date { font-size: .8125rem; color: var(--ink-mute); }
+  .status-badge { font-size: .75rem; font-weight: 700; padding: 4px 10px; border-radius: 100px; }
+  .status-Pending { background: #fef3c7; color: #92400e; }
+  .status-Processing { background: #dbeafe; color: #1d4ed8; }
+  .status-Shipped { background: #e0e7ff; color: #3730a3; }
+  .status-Delivered { background: #d1fae5; color: #065f46; }
+  .status-Cancelled { background: #fee2e2; color: #991b1b; }
+  .status-Refunded { background: #f3f4f6; color: #374151; }
+  .order-items-list { padding: 16px 20px; }
+  .order-item-row { display: flex; justify-content: space-between; font-size: .875rem; padding: 4px 0; color: var(--ink-soft); }
+  .order-item-row strong { color: var(--ink); }
+  .order-card-footer { padding: 12px 20px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .order-total { font-weight: 800; font-size: .9375rem; }
+  .order-actions { display: flex; gap: 8px; }
+  .btn-sm { padding: 6px 14px; border-radius: 100px; font-size: .8125rem; font-weight: 600; cursor: pointer; border: 1.5px solid transparent; transition: all .15s; }
+  .btn-sm-outline { border-color: var(--border); color: var(--ink-soft); background: transparent; }
+  .btn-sm-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-sm-danger { border-color: var(--danger); color: var(--danger); background: transparent; }
+  .btn-sm-danger:hover { background: var(--danger); color: #fff; }
+
+  /* ─── ADMIN ─── */
+  .admin-layout { display: grid; grid-template-columns: 200px 1fr; gap: 0; min-height: calc(100vh - var(--nav-h)); }
+  .admin-sidebar { background: var(--ink); padding: 24px 0; }
+  .admin-sidebar-title { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.4); padding: 0 20px; margin-bottom: 12px; margin-top: 20px; }
+  .admin-sidebar-title:first-child { margin-top: 0; }
+  .admin-nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 20px; font-size: .875rem; font-weight: 600; color: rgba(255,255,255,.6); cursor: pointer; transition: all .15s; }
+  .admin-nav-item:hover { background: rgba(255,255,255,.08); color: #fff; }
+  .admin-nav-item.active { background: var(--accent); color: #fff; }
+  .admin-content { background: var(--surface-2); padding: 32px; overflow-y: auto; }
+  .admin-page-title { font-size: 1.5rem; font-weight: 900; margin-bottom: 24px; letter-spacing: -.025em; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .stat-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .stat-label { font-size: .8125rem; font-weight: 600; color: var(--ink-mute); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .05em; }
+  .stat-value { font-size: 2rem; font-weight: 900; color: var(--ink); letter-spacing: -.03em; }
+  .stat-sub { font-size: .75rem; color: var(--success); font-weight: 600; margin-top: 4px; }
+  .data-table { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .data-table table { width: 100%; border-collapse: collapse; }
+  .data-table th { padding: 12px 16px; text-align: left; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-mute); background: var(--surface-2); border-bottom: 1.5px solid var(--border); }
+  .data-table td { padding: 14px 16px; font-size: .875rem; border-bottom: 1px solid var(--border); }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: var(--surface-2); }
+  .admin-table-actions { display: flex; gap: 8px; align-items: center; }
+  .status-select { font-size: .8125rem; padding: 4px 8px; border: 1.5px solid var(--border); border-radius: 6px; font-family: var(--font); cursor: pointer; outline: none; }
+
+  /* ─── CHECKOUT ─── */
+  .checkout-grid { display: grid; grid-template-columns: 1fr 380px; gap: 32px; align-items: start; }
+  @media (max-width: 900px) { .checkout-grid { grid-template-columns: 1fr; } }
+  .checkout-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 28px; }
+  .checkout-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1.5px solid var(--border); }
+  .order-summary-item { display: flex; justify-content: space-between; font-size: .875rem; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .order-summary-item:last-child { border-bottom: none; }
+
+  /* ─── TOAST ─── */
+  .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 500; display: flex; flex-direction: column; gap: 8px; }
+  .toast { padding: 12px 16px; border-radius: var(--radius-sm); font-size: .875rem; font-weight: 600; box-shadow: var(--shadow-md); display: flex; align-items: center; gap: 8px; animation: slideIn .3s ease; max-width: 320px; }
+  .toast-success { background: var(--success); color: #fff; }
+  .toast-error { background: var(--danger); color: #fff; }
+  .toast-info { background: var(--accent); color: #fff; }
+  @keyframes slideIn { from { transform: translateX(120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+  /* ─── MISC ─── */
+  .loading { text-align: center; padding: 60px; color: var(--ink-mute); }
+  .spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; margin: 0 auto 16px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .page-header { background: var(--surface); border-bottom: 1.5px solid var(--border); padding: 32px 24px; margin-bottom: 32px; }
+  .page-header h1 { font-size: 1.75rem; font-weight: 900; letter-spacing: -.03em; }
+  .page-header p { color: var(--ink-mute); margin-top: 4px; }
+  .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: .8125rem; color: var(--ink-mute); margin-bottom: 8px; }
+  .breadcrumb span { cursor: pointer; } .breadcrumb span:hover { color: var(--accent); }
+  .divider { height: 1.5px; background: var(--border); margin: 24px 0; }
+  .alert { padding: 12px 16px; border-radius: var(--radius-sm); font-size: .875rem; font-weight: 600; border: 1.5px solid; }
+  .alert-success { background: #d1fae5; border-color: #6ee7b7; color: #065f46; }
+  .alert-error { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+  .alert-info { background: var(--accent-light); border-color: #c4b5fd; color: #4c1d95; }
+  .tag { display: inline-block; font-size: .7rem; font-weight: 700; padding: 3px 10px; border-radius: 100px; background: var(--surface-3); color: var(--ink-soft); }
+  @media (max-width: 768px) { .nav-search { display: none; } .admin-layout { grid-template-columns: 1fr; } .admin-sidebar { display: flex; overflow-x: auto; padding: 0; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script>
+const { useState, useEffect, useCallback, useRef, createContext, useContext, useReducer } = React;
+
+// ─── API CONFIG ───
+const API = 'http://localhost:5000/api';
+
+const api = async (endpoint, options = {}) => {
+  const token = localStorage.getItem('token');
+  const headers = { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) };
+  const res = await fetch(`${API}${endpoint}`, { headers, ...options, body: options.body ? JSON.stringify(options.body) : undefined });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.message || 'Request failed');
+  return data;
+};
+
+// ─── AUTH CONTEXT ───
+const AuthContext = createContext(null);
+const useAuth = () => useContext(AuthContext);
+
+function AuthProvider({ children }) {
+  const [user, setUser] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('user')); } catch { return null; }
+  });
+
+  const login = (userData, token) => {
+    localStorage.setItem('token', token);
+    localStorage.setItem('user', JSON.stringify(userData));
+    setUser(userData);
+  };
+  const logout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    setUser(null);
+  };
+
+  return React.createElement(AuthContext.Provider, { value: { user, login, logout } }, children);
+}
+
+// ─── CART CONTEXT ───
+const CartContext = createContext(null);
+const useCart = () => useContext(CartContext);
+
+function CartProvider({ children }) {
+  const [cart, setCart] = useState({ items: [], total: 0 });
+  const [cartOpen, setCartOpen] = useState(false);
+  const { user } = useAuth();
+
+  const fetchCart = useCallback(async () => {
+    if (!user) { setCart({ items: [], total: 0 }); return; }
+    try {
+      const data = await api('/cart');
+      setCart({ items: data.cart?.items || [], total: data.total || 0 });
+    } catch {}
+  }, [user]);
+
+  useEffect(() => { fetchCart(); }, [fetchCart]);
+
+  const addToCart = async (productId, quantity = 1) => {
+    if (!user) return 'login';
+    try {
+      const data = await api('/cart', { method: 'POST', body: { productId, quantity } });
+      setCart({ items: data.cart?.items || [], total: data.total || 0 });
+      return 'ok';
+    } catch (e) { throw e; }
+  };
+
+  const updateQty = async (productId, quantity) => {
+    try {
+      const data = await api(`/cart/${productId}`, { method: 'PUT', body: { quantity } });
+      setCart({ items: data.cart?.items || [], total: data.total || 0 });
+    } catch {}
+  };
+
+  const removeItem = async (productId) => {
+    try {
+      const data = await api(`/cart/${productId}`, { method: 'DELETE' });
+      setCart({ items: data.cart?.items || [], total: data.total || 0 });
+    } catch {}
+  };
+
+  const clearCart = async () => {
+    try {
+      await api('/cart', { method: 'DELETE' });
+      setCart({ items: [], total: 0 });
+    } catch {}
+  };
+
+  const itemCount = cart.items.reduce((s, i) => s + i.quantity, 0);
+
+  return React.createElement(CartContext.Provider, { value: { cart, cartOpen, setCartOpen, addToCart, updateQty, removeItem, clearCart, fetchCart, itemCount } }, children);
+}
+
+// ─── TOAST ───
+const ToastContext = createContext(null);
+function ToastProvider({ children }) {
+  const [toasts, setToasts] = useState([]);
+  const addToast = (message, type = 'success') => {
+    const id = Date.now();
+    setToasts(t => [...t, { id, message, type }]);
+    setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 3200);
+  };
+  return React.createElement(ToastContext.Provider, { value: { addToast } },
+    children,
+    React.createElement('div', { className: 'toast-container' },
+      toasts.map(t => React.createElement('div', { key: t.id, className: `toast toast-${t.type}` },
+        React.createElement('span', null, t.type === 'success' ? '✓' : t.type === 'error' ? '✕' : 'ℹ'),
+        React.createElement('span', null, t.message)
+      ))
+    )
+  );
+}
+const useToast = () => useContext(ToastContext);
+
+// ─── SVG ICONS ───
+const Icon = ({ name, size = 16, color = 'currentColor' }) => {
+  const icons = {
+    search: 'M11 5a6 6 0 1 1-12 0 6 6 0 0 1 12 0zm-1.5 5.5L13 14',
+    cart: 'M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0',
+    user: 'M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z',
+    x: 'M18 6L6 18M6 6l12 12',
+    plus: 'M12 5v14M5 12h14',
+    minus: 'M5 12h14',
+    trash: 'M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6',
+    chevron: 'M9 18l6-6-6-6',
+    check: 'M20 6L9 17l-5-5',
+    package: 'M12 2l10 6v8l-10 6L2 16V8l10-6zM12 22V12M2 8l10 4 10-4',
+    grid: 'M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 0h7v7h-7v-7z',
+    list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
+    logout: 'M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9',
+  };
+  return React.createElement('svg', {
+    width: size, height: size, viewBox: '0 0 24 24',
+    fill: 'none', stroke: color, strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round',
+    style: { flexShrink: 0 }
+  }, React.createElement('path', { d: icons[name] || '' }));
+};
+
+// ─── STAR RATING ───
+const Stars = ({ rating, count }) => {
+  const full = Math.round(rating);
+  return React.createElement('div', { className: 'product-rating' },
+    React.createElement('span', { className: 'stars' }, '★'.repeat(full) + '☆'.repeat(5 - full)),
+    count !== undefined && React.createElement('span', { className: 'rating-count' }, `(${count})`)
+  );
+};
+
+// ─── PRODUCT CARD ───
+const ProductCard = ({ product, onClick, onAddCart }) => {
+  const discount = product.comparePrice > product.price
+    ? Math.round((1 - product.price / product.comparePrice) * 100) : 0;
+
+  return React.createElement('div', { className: `product-card ${product.stock === 0 ? 'out-of-stock' : ''}`, onClick: onClick },
+    product.images?.[0]
+      ? React.createElement('img', { className: 'product-img', src: product.images[0], alt: product.name, loading: 'lazy' })
+      : React.createElement('div', { className: 'product-img-placeholder' }, '📦'),
+    React.createElement('div', { className: 'product-body' },
+      React.createElement('div', { className: 'product-category' }, product.category),
+      React.createElement('div', { className: 'product-name' }, product.name),
+      React.createElement(Stars, { rating: product.rating, count: product.numReviews }),
+      React.createElement('div', { className: 'product-footer' },
+        React.createElement('div', { className: 'product-price' },
+          React.createElement('span', { className: 'price-current' }, `$${product.price.toFixed(2)}`),
+          discount > 0 && React.createElement(React.Fragment, null,
+            React.createElement('span', { className: 'price-compare' }, `$${product.comparePrice.toFixed(2)}`),
+            React.createElement('span', { className: 'price-badge' }, `-${discount}%`)
+          )
+        ),
+        React.createElement('button', {
+          className: 'add-to-cart-btn',
+          onClick: e => { e.stopPropagation(); onAddCart(product._id); },
+          title: 'Add to cart'
+        }, '+')
+      ),
+      product.stock > 0 && product.stock <= 10 && React.createElement('div', { className: 'stock-badge stock-low', style: { marginTop: 8 } }, `⚠ Only ${product.stock} left`)
+    )
+  );
+};
+
+// ─── CART PANEL ───
+const CartPanel = () => {
+  const { cart, cartOpen, setCartOpen, updateQty, removeItem, clearCart } = useCart();
+  const { user } = useAuth();
+  const { addToast } = useToast();
+  const [page, setPage] = useState('app');
+
+  const shipping = cart.total > 100 ? 0 : 9.99;
+  const tax = cart.total * 0.08;
+  const total = cart.total + shipping + tax;
+
+  return React.createElement(React.Fragment, null,
+    React.createElement('div', { className: `cart-overlay ${cartOpen ? 'open' : ''}`, onClick: () => setCartOpen(false) }),
+    React.createElement('div', { className: `cart-panel ${cartOpen ? 'open' : ''}` },
+      React.createElement('div', { className: 'cart-header' },
+        React.createElement('h2', null, `Your Cart ${cart.items.length > 0 ? `(${cart.items.length})` : ''}`),
+        React.createElement('button', { className: 'close-btn', onClick: () => setCartOpen(false) }, '×')
+      ),
+      React.createElement('div', { className: 'cart-items' },
+        cart.items.length === 0
+          ? React.createElement('div', { className: 'empty-cart' },
+              React.createElement('div', { className: 'icon' }, '🛒'),
+              React.createElement('p', null, 'Your cart is empty'),
+              React.createElement('p', { style: { fontSize: '.8125rem', marginTop: 6, color: 'var(--ink-mute)' } }, 'Add some products to get started')
+            )
+          : cart.items.map(item => React.createElement('div', { key: item._id, className: 'cart-item' },
+              item.product?.images?.[0]
+                ? React.createElement('img', { className: 'cart-item-img', src: item.product.images[0], alt: item.product.name })
+                : React.createElement('div', { className: 'cart-item-img', style: { display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', background: 'var(--surface-2)', borderRadius: 8 } }, '📦'),
+              React.createElement('div', { className: 'cart-item-info' },
+                React.createElement('div', { className: 'cart-item-name' }, item.product?.name || 'Product'),
+                React.createElement('div', { className: 'cart-item-price' }, `$${(item.price * item.quantity).toFixed(2)}`),
+                React.createElement('div', { className: 'qty-ctrl' },
+                  React.createElement('button', { className: 'qty-btn', onClick: () => item.quantity > 1 ? updateQty(item.product._id, item.quantity - 1) : removeItem(item.product._id) }, '−'),
+                  React.createElement('span', { className: 'qty-num' }, item.quantity),
+                  React.createElement('button', { className: 'qty-btn', onClick: () => updateQty(item.product._id, item.quantity + 1) }, '+'),
+                  React.createElement('button', { className: 'remove-btn', onClick: () => removeItem(item.product._id) }, 'Remove')
+                )
+              )
+            ))
+      ),
+      cart.items.length > 0 && React.createElement('div', { className: 'cart-footer' },
+        cart.total < 100 && React.createElement('div', { className: 'free-shipping-note' }, `🚚 Add $${(100 - cart.total).toFixed(2)} more for free shipping`),
+        React.createElement('div', { className: 'cart-subtotals' },
+          React.createElement('div', { className: 'cart-row' }, React.createElement('span', null, 'Subtotal'), React.createElement('span', null, `$${cart.total.toFixed(2)}`)),
+          React.createElement('div', { className: 'cart-row' }, React.createElement('span', null, 'Shipping'), React.createElement('span', null, shipping === 0 ? 'FREE' : `$${shipping.toFixed(2)}`)),
+          React.createElement('div', { className: 'cart-row' }, React.createElement('span', null, 'Tax (8%)'), React.createElement('span', null, `$${tax.toFixed(2)}`)),
+          React.createElement('div', { className: 'cart-row total' }, React.createElement('span', null, 'Total'), React.createElement('span', null, `$${total.toFixed(2)}`))
+        ),
+        React.createElement('button', { className: 'btn-full btn-accent', onClick: () => { setCartOpen(false); window.__setPage('checkout'); } }, 'Checkout →'),
+        React.createElement('button', { className: 'btn-full btn-outline', onClick: clearCart }, 'Clear cart')
+      )
+    )
+  );
+};
+
+// ─── AUTH MODAL ───
+const AuthModal = ({ mode, onClose, onSwitch }) => {
+  const { login } = useAuth();
+  const { addToast } = useToast();
+  const [form, setForm] = useState({ name: '', email: '', password: '' });
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const handle = async () => {
+    setError(''); setLoading(true);
+    try {
+      const endpoint = mode === 'login' ? '/auth/login' : '/auth/register';
+      const body = mode === 'login' ? { email: form.email, password: form.password } : form;
+      const data = await api(endpoint, { method: 'POST', body });
+      login(data.user, data.token);
+      addToast(mode === 'login' ? `Welcome back, ${data.user.name}!` : `Account created! Welcome, ${data.user.name}!`);
+      onClose();
+    } catch (e) { setError(e.message); } finally { setLoading(false); }
+  };
+
+  const inp = (field, label, type = 'text') =>
+    React.createElement('div', { className: 'form-group' },
+      React.createElement('label', { className: 'form-label' }, label),
+      React.createElement('input', { className: 'form-input', type, placeholder: label, value: form[field], onChange: e => setForm(f => ({ ...f, [field]: e.target.value })), onKeyDown: e => e.key === 'Enter' && handle() })
+    );
+
+  return React.createElement('div', { className: 'modal-overlay', onClick: e => e.target === e.currentTarget && onClose() },
+    React.createElement('div', { className: 'modal' },
+      React.createElement('h2', null, mode === 'login' ? 'Sign in' : 'Create account'),
+      React.createElement('p', null, mode === 'login' ? 'Welcome back. Sign in to your account.' : 'Join ShopElite for a better shopping experience.'),
+      mode === 'register' && inp('name', 'Full name'),
+      inp('email', 'Email address', 'email'),
+      inp('password', 'Password', 'password'),
+      error && React.createElement('div', { className: 'form-error', style: { marginBottom: 12 } }, error),
+      React.createElement('button', { className: 'btn-full btn-accent', onClick: handle, disabled: loading }, loading ? 'Please wait…' : (mode === 'login' ? 'Sign in' : 'Create account')),
+      React.createElement('div', { className: 'modal-footer' },
+        mode === 'login'
+          ? React.createElement('span', null, "Don't have an account? ", React.createElement('a', { onClick: onSwitch }, 'Sign up'))
+          : React.createElement('span', null, 'Already have an account? ', React.createElement('a', { onClick: onSwitch }, 'Sign in'))
+      ),
+      mode === 'login' && React.createElement('div', { className: 'modal-footer', style: { marginTop: 12, background: 'var(--surface-2)', padding: '10px', borderRadius: 8, fontSize: '.8rem' } },
+        React.createElement('strong', null, 'Demo: '), 'admin@store.com / admin123  or  jane@example.com / password123'
+      )
+    )
+  );
+};
+
+// ─── NAVBAR ───
+const Navbar = ({ page, setPage, authOpen, setAuthOpen }) => {
+  const { user, logout } = useAuth();
+  const { setCartOpen, itemCount } = useCart();
+  const { addToast } = useToast();
+  const [search, setSearch] = useState('');
+
+  return React.createElement('nav', null,
+    React.createElement('div', { className: 'nav-logo', onClick: () => setPage('home') },
+      'Shop', React.createElement('span', null, 'Elite')
+    ),
+    React.createElement('div', { className: 'nav-search' },
+      React.createElement(Icon, { name: 'search', size: 14, color: 'var(--ink-mute)' }),
+      React.createElement('input', {
+        placeholder: 'Search products…',
+        value: search,
+        onChange: e => setSearch(e.target.value),
+        onKeyDown: e => { if (e.key === 'Enter' && search.trim()) { setPage('catalog'); window.__setSearch(search); } }
+      })
+    ),
+    React.createElement('div', { className: 'nav-actions' },
+      React.createElement('button', { className: 'nav-btn nav-btn-ghost', onClick: () => setPage('catalog') }, 'Catalog'),
+      user && user.role === 'admin' && React.createElement('button', { className: 'nav-btn nav-btn-ghost', onClick: () => setPage('admin') }, '⚙ Admin'),
+      user && React.createElement('button', { className: 'nav-btn nav-btn-ghost', onClick: () => setPage('orders') }, 'My Orders'),
+      React.createElement('div', { className: 'cart-badge', onClick: () => user ? setCartOpen(true) : setAuthOpen('login') },
+        React.createElement(Icon, { name: 'cart', size: 16 }),
+        React.createElement('span', null, 'Cart'),
+        itemCount > 0 && React.createElement('span', { className: 'badge-dot' }, itemCount)
+      ),
+      user
+        ? React.createElement('button', { className: 'nav-btn nav-btn-ghost', onClick: () => { logout(); addToast('Signed out', 'info'); setPage('home'); } }, `👤 ${user.name.split(' ')[0]}`)
+        : React.createElement('button', { className: 'nav-btn nav-btn-primary', onClick: () => setAuthOpen('login') }, 'Sign in')
+    )
+  );
+};
+
+// ─── HOME PAGE ───
+const HomePage = ({ setPage, onAddCart }) => {
+  const [featured, setFeatured] = useState([]);
+
+  useEffect(() => {
+    api('/products?featured=true&limit=4').then(d => setFeatured(d.products || [])).catch(() => {});
+  }, []);
+
+  return React.createElement('div', null,
+    React.createElement('div', { className: 'hero' },
+      React.createElement('div', { className: 'hero-content' },
+        React.createElement('div', { className: 'hero-badge' }, '✦ New arrivals every week'),
+        React.createElement('h1', null, 'Everything you need,', React.createElement('br'), React.createElement('em', null, 'delivered fast')),
+        React.createElement('p', null, 'Curated products from top brands. Free shipping on orders over $100.'),
+        React.createElement('div', { className: 'hero-cta' },
+          React.createElement('button', { className: 'btn-hero btn-hero-primary', onClick: () => setPage('catalog') }, 'Shop now →'),
+          React.createElement('button', { className: 'btn-hero btn-hero-outline', style: { border: 'none' }, onClick: () => setPage('orders') }, 'Track orders')
+        )
+      )
+    ),
+    React.createElement('div', { className: 'container page-section' },
+      React.createElement('div', { className: 'section-header' },
+        React.createElement('h2', { className: 'section-title' }, '⭐ Featured Products'),
+        React.createElement('span', { className: 'section-link', onClick: () => setPage('catalog') }, 'View all →')
+      ),
+      featured.length > 0
+        ? React.createElement('div', { className: 'products-grid' },
+            featured.map(p => React.createElement(ProductCard, { key: p._id, product: p, onClick: () => { window.__setProductId(p._id); setPage('product'); }, onAddCart }))
+          )
+        : React.createElement('div', { className: 'loading' }, React.createElement('div', { className: 'spinner' }), 'Loading products…'),
+      React.createElement('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16, marginTop: 48 } },
+        [['📦', 'Free Returns', '30-day hassle-free returns'], ['🚀', 'Fast Shipping', 'Orders ship in 1-2 business days'], ['🔒', 'Secure Checkout', 'Your data is always protected'], ['💬', '24/7 Support', 'We\'re here to help anytime']].map(([icon, title, desc]) =>
+          React.createElement('div', { key: title, style: { background: 'var(--surface)', border: '1.5px solid var(--border)', borderRadius: 'var(--radius)', padding: '24px', textAlign: 'center' } },
+            React.createElement('div', { style: { fontSize: '2rem', marginBottom: 12 } }, icon),
+            React.createElement('div', { style: { fontWeight: 800, marginBottom: 6 } }, title),
+            React.createElement('div', { style: { fontSize: '.875rem', color: 'var(--ink-mute)' } }, desc)
+          )
+        )
+      )
+    )
+  );
+};
+
+// ─── CATALOG PAGE ───
+const CatalogPage = ({ setPage, onAddCart }) => {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [pagination, setPagination] = useState({});
+  const [filters, setFilters] = useState({ category: '', sort: 'newest', minPrice: '', maxPrice: '' });
+  const [search, setSearch] = useState(window.__search || '');
+  const [page, setP] = useState(1);
+
+  useEffect(() => { window.__setSearch = v => setSearch(v); }, []);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    try {
+      const params = new URLSearchParams({ page, limit: 12, ...(search && { search }), ...Object.fromEntries(Object.entries(filters).filter(([,v]) => v)) });
+      const data = await api(`/products?${params}`);
+      setProducts(data.products || []);
+      setPagination(data.pagination || {});
+    } catch {} finally { setLoading(false); }
+  }, [filters, search, page]);
+
+  useEffect(() => { load(); }, [load]);
+
+  const setFilter = (key, val) => { setFilters(f => ({ ...f, [key]: val })); setP(1); };
+
+  return React.createElement('div', null,
+    React.createElement('div', { className: 'page-header' },
+      React.createElement('div', { className: 'container' },
+        React.createElement('h1', null, 'Product Catalog'),
+        React.createElement('p', null, pagination.total ? `${pagination.total} products available` : 'Browse our collection')
+      )
+    ),
+    React.createElement('div', { className: 'container' },
+      React.createElement('div', { className: 'filters-bar' },
+        React.createElement('span', { className: 'filter-label' }, 'Filter:'),
+        React.createElement('select', { className: 'filter-select', value: filters.category, onChange: e => setFilter('category', e.target.value) },
+          React.createElement('option', { value: '' }, 'All Categories'),
+          ['Electronics', 'Clothing', 'Books', 'Home & Garden', 'Sports', 'Beauty', 'Toys', 'Food', 'Other'].map(c => React.createElement('option', { key: c, value: c }, c))
+        ),
+        React.createElement('select', { className: 'filter-select', value: filters.sort, onChange: e => setFilter('sort', e.target.value) },
+          React.createElement('option', { value: 'newest' }, 'Newest First'),
+          React.createElement('option', { value: 'price_asc' }, 'Price: Low to High'),
+          React.createElement('option', { value: 'price_desc' }, 'Price: High to Low'),
+          React.createElement('option', { value: 'rating' }, 'Top Rated')
+        ),
+        React.createElement('input', { className: 'filter-input', placeholder: 'Min $', type: 'number', value: filters.minPrice, onChange: e => setFilter('minPrice', e.target.value), style: { width: 80 } }),
+        React.createElement('input', { className: 'filter-input', placeholder: 'Max $', type: 'number', value: filters.maxPrice, onChange: e => setFilter('maxPrice', e.target.value), style: { width: 80 } }),
+        React.createElement('input', { className: 'filter-input', placeholder: 'Search…', value: search, onChange: e => { setSearch(e.target.value); setP(1); }, style: { flex: 1, minWidth: 120 } }),
+        React.createElement('span', { className: 'results-count' }, `${pagination.total || 0} results`)
+      ),
+      loading ? React.createElement('div', { className: 'loading' }, React.createElement('div', { className: 'spinner' }), 'Loading…')
+        : products.length === 0 ? React.createElement('div', { className: 'loading' }, '🔍 No products found. Try adjusting your filters.')
+        : React.createElement('div', { className: 'products-grid' }, products.map(p => React.createElement(ProductCard, { key: p._id, product: p, onClick: () => { window.__setProductId(p._id); setPage('product'); }, onAddCart }))),
+      pagination.pages > 1 && React.createElement('div', { style: { display: 'flex', justifyContent: 'center', gap: 8, marginTop: 32 } },
+        Array.from({ length: pagination.pages }, (_, i) => i + 1).map(n =>
+          React.createElement('button', { key: n, onClick: () => setP(n), className: 'btn-sm', style: { background: n === page ? 'var(--accent)' : 'var(--surface)', color: n === page ? '#fff' : 'var(--ink)', border: '1.5px solid var(--border)' } }, n)
+        )
+      )
+    )
+  );
+};
+
+// ─── PRODUCT DETAIL PAGE ───
+const ProductDetailPage = ({ productId, setPage, onAddCart }) => {
+  const [product, setProduct] = useState(null);
+  const [qty, setQty] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const { addToast } = useToast();
+
+  useEffect(() => {
+    if (!productId) return;
+    setLoading(true);
+    api(`/products/${productId}`).then(d => { setProduct(d.product); setLoading(false); }).catch(() => setLoading(false));
+  }, [productId]);
+
+  if (loading) return React.createElement('div', { className: 'container page-section loading' }, React.createElement('div', { className: 'spinner' }), 'Loading product…');
+  if (!product) return React.createElement('div', { className: 'container page-section loading' }, '⚠ Product not found');
+
+  const discount = product.comparePrice > product.price ? Math.round((1 - product.price / product.comparePrice) * 100) : 0;
+
+  return React.createElement('div', { className: 'container page-section' },
+    React.createElement('div', { className: 'breadcrumb' },
+      React.createElement('span', { onClick: () => setPage('home') }, 'Home'),
+      React.createElement('span', null, '›'),
+      React.createElement('span', { onClick: () => setPage('catalog') }, 'Catalog'),
+      React.createElement('span', null, '›'),
+      React.createElement('span', null, product.name)
+    ),
+    React.createElement('div', { className: 'product-detail-grid' },
+      React.createElement('div', null,
+        product.images?.[0]
+          ? React.createElement('img', { className: 'product-detail-img', src: product.images[0], alt: product.name })
+          : React.createElement('div', { className: 'product-detail-img', style: { display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '5rem', background: 'var(--surface-2)', border: '1.5px solid var(--border)' } }, '📦')
+      ),
+      React.createElement('div', { className: 'product-detail-info' },
+        React.createElement('div', { className: 'product-detail-category' }, product.category),
+        React.createElement('h1', { className: 'product-detail-name' }, product.name),
+        React.createElement(Stars, { rating: product.rating, count: product.numReviews }),
+        React.createElement('div', { className: 'product-detail-price' },
+          `$${product.price.toFixed(2)}`,
+          discount > 0 && React.createElement('span', { style: { fontSize: '1rem', color: 'var(--ink-mute)', textDecoration: 'line-through', marginLeft: 10 } }, `$${product.comparePrice.toFixed(2)}`),
+          discount > 0 && React.createElement('span', { className: 'price-badge', style: { marginLeft: 8, fontSize: '.875rem' } }, `-${discount}%`)
+        ),
+        React.createElement('p', { className: 'product-detail-desc' }, product.description),
+        React.createElement('div', { className: 'detail-meta' },
+          product.brand && React.createElement('div', { className: 'detail-meta-row' }, React.createElement('span', { className: 'detail-meta-label' }, 'Brand'), product.brand),
+          React.createElement('div', { className: 'detail-meta-row' }, React.createElement('span', { className: 'detail-meta-label' }, 'In stock'), product.stock > 0 ? React.createElement('span', { className: 'stock-ok' }, `✓ ${product.stock} available`) : React.createElement('span', { className: 'stock-low' }, '✗ Out of stock')),
+          product.sku && React.createElement('div', { className: 'detail-meta-row' }, React.createElement('span', { className: 'detail-meta-label' }, 'SKU'), React.createElement('span', { style: { fontFamily: 'var(--mono)', fontSize: '.8125rem' } }, product.sku))
+        ),
+        product.stock > 0 && React.createElement('div', { className: 'qty-input-row' },
+          React.createElement('input', { className: 'qty-input', type: 'number', min: 1, max: product.stock, value: qty, onChange: e => setQty(Math.max(1, Math.min(product.stock, Number(e.target.value)))) }),
+          React.createElement('button', { className: 'btn-add-detail', onClick: () => onAddCart(product._id, qty) }, '🛒 Add to Cart')
+        ),
+        product.tags?.length > 0 && React.createElement('div', { style: { display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 16 } },
+          product.tags.map(t => React.createElement('span', { key: t, className: 'tag' }, t))
+        )
+      )
+    ),
+    product.numReviews > 0 && React.createElement('div', { style: { marginTop: 48 } },
+      React.createElement('h2', { style: { fontSize: '1.25rem', fontWeight: 800, marginBottom: 20 } }, `Reviews (${product.numReviews})`),
+      React.createElement('div', { style: { display: 'flex', flexDirection: 'column', gap: 16 } },
+        product.reviews?.slice(0, 5).map(r => React.createElement('div', { key: r._id, style: { background: 'var(--surface)', border: '1.5px solid var(--border)', borderRadius: 'var(--radius)', padding: 20 } },
+          React.createElement('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 } },
+            React.createElement('strong', null, r.name),
+            React.createElement(Stars, { rating: r.rating })
+          ),
+          React.createElement('p', { style: { fontSize: '.875rem', color: 'var(--ink-soft)', lineHeight: 1.6 } }, r.comment)
+        ))
+      )
+    )
+  );
+};
+
+// ─── ORDERS PAGE ───
+const OrdersPage = ({ setPage }) => {
+  const { user } = useAuth();
+  const { addToast } = useToast();
+  const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!user) return;
+    api('/orders/my').then(d => { setOrders(d.orders || []); setLoading(false); }).catch(() => setLoading(false));
+  }, [user]);
+
+  const cancel = async (id) => {
+    try {
+      await api(`/orders/${id}/cancel`, { method: 'PUT', body: { reason: 'Cancelled by customer' } });
+      addToast('Order cancelled');
+      setOrders(o => o.map(x => x._id === id ? { ...x, status: 'Cancelled' } : x));
+    } catch (e) { addToast(e.message, 'error'); }
+  };
+
+  if (!user) return React.createElement('div', { className: 'container page-section loading' }, 'Please sign in to view your orders.');
+  if (loading) return React.createElement('div', { className: 'loading' }, React.createElement('div', { className: 'spinner' }), 'Loading orders…');
+
+  return React.createElement('div', null,
+    React.createElement('div', { className: 'page-header' },
+      React.createElement('div', { className: 'container' },
+        React.createElement('h1', null, 'My Orders'),
+        React.createElement('p', null, `${orders.length} order${orders.length !== 1 ? 's' : ''} placed`)
+      )
+    ),
+    React.createElement('div', { className: 'container' },
+      orders.length === 0
+        ? React.createElement('div', { className: 'loading' }, '📦 No orders yet. ', React.createElement('span', { style: { color: 'var(--accent)', cursor: 'pointer' }, onClick: () => setPage('catalog') }, 'Start shopping →'))
+        : React.createElement('div', { className: 'orders-list' },
+            orders.map(o => React.createElement('div', { key: o._id, className: 'order-card' },
+              React.createElement('div', { className: 'order-card-header' },
+                React.createElement('div', null,
+                  React.createElement('div', { className: 'order-number' }, o.orderNumber || o._id.slice(-8).toUpperCase()),
+                  React.createElement('div', { className: 'order-date' }, new Date(o.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }))
+                ),
+                React.createElement('span', { className: `status-badge status-${o.status}` }, o.status),
+                o.trackingNumber && React.createElement('span', { style: { fontSize: '.75rem', color: 'var(--ink-mute)', fontFamily: 'var(--mono)' } }, `📦 ${o.trackingNumber}`)
+              ),
+              React.createElement('div', { className: 'order-items-list' },
+                o.orderItems?.map((item, i) => React.createElement('div', { key: i, className: 'order-item-row' },
+                  React.createElement('span', null, React.createElement('strong', null, item.name), ` × ${item.quantity}`),
+                  React.createElement('span', null, `$${(item.price * item.quantity).toFixed(2)}`)
+                ))
+              ),
+              React.createElement('div', { className: 'order-card-footer' },
+                React.createElement('span', { className: 'order-total' }, `Total: $${o.totalPrice?.toFixed(2)}`),
+                React.createElement('div', { className: 'order-actions' },
+                  ['Pending', 'Processing'].includes(o.status) && React.createElement('button', { className: 'btn-sm btn-sm-danger', onClick: () => cancel(o._id) }, 'Cancel')
+                )
+              )
+            ))
+          )
+    )
+  );
+};
+
+// ─── CHECKOUT PAGE ───
+const CheckoutPage = ({ setPage }) => {
+  const { cart, clearCart } = useCart();
+  const { user } = useAuth();
+  const { addToast } = useToast();
+  const [form, setForm] = useState({ street: '', city: '', state: '', zip: '', country: 'US', paymentMethod: 'Credit Card', notes: '' });
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  const shipping = cart.total > 100 ? 0 : 9.99;
+  const tax = cart.total * 0.08;
+  const total = cart.total + shipping + tax;
+
+  const submit = async () => {
+    if (!form.street || !form.city || !form.state || !form.zip) { setError('Please fill in all address fields.'); return; }
+    setError(''); setLoading(true);
+    try {
+      await api('/orders', { method: 'POST', body: { shippingAddress: { street: form.street, city: form.city, state: form.state, zip: form.zip, country: form.country }, paymentMethod: form.paymentMethod, notes: form.notes } });
+      await clearCart();
+      addToast('🎉 Order placed successfully!');
+      setPage('orders');
+    } catch (e) { setError(e.message); } finally { setLoading(false); }
+  };
+
+  if (!user) return React.createElement('div', { className: 'container page-section loading' }, 'Please sign in to checkout.');
+  if (cart.items.length === 0) return React.createElement('div', { className: 'container page-section loading' }, '🛒 Your cart is empty. ', React.createElement('span', { style: { color: 'var(--accent)', cursor: 'pointer' }, onClick: () => setPage('catalog') }, 'Browse products →'));
+
+  const inp = (field, label, opts = {}) => React.createElement('div', { className: 'form-group' },
+    React.createElement('label', { className: 'form-label' }, label),
+    React.createElement('input', { className: 'form-input', placeholder: label, value: form[field], onChange: e => setForm(f => ({ ...f, [field]: e.target.value })), ...opts })
+  );
+
+  return React.createElement('div', null,
+    React.createElement('div', { className: 'page-header' },
+      React.createElement('div', { className: 'container' },
+        React.createElement('div', { className: 'breadcrumb' }, React.createElement('span', { onClick: () => setPage('home') }, 'Home'), React.createElement('span', null, '›'), React.createElement('span', null, 'Checkout')),
+        React.createElement('h1', null, 'Checkout')
+      )
+    ),
+    React.createElement('div', { className: 'container' },
+      React.createElement('div', { className: 'checkout-grid' },
+        React.createElement('div', null,
+          React.createElement('div', { className: 'checkout-card' },
+            React.createElement('h3', null, '📍 Shipping Address'),
+            inp('street', 'Street address'),
+            React.createElement('div', { style: { display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 12 } },
+              inp('city', 'City'),
+              inp('state', 'State')
+            ),
+            React.createElement('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 } },
+              inp('zip', 'ZIP code'),
+              inp('country', 'Country')
+            )
+          ),
+          React.createElement('div', { className: 'checkout-card', style: { marginTop: 20 } },
+            React.createElement('h3', null, '💳 Payment Method'),
+            React.createElement('div', { className: 'form-group' },
+              React.createElement('label', { className: 'form-label' }, 'Payment'),
+              React.createElement('select', { className: 'form-input', value: form.paymentMethod, onChange: e => setForm(f => ({ ...f, paymentMethod: e.target.value })) },
+                ['Credit Card', 'PayPal', 'Bank Transfer', 'Cash on Delivery'].map(m => React.createElement('option', { key: m, value: m }, m))
+              )
+            ),
+            React.createElement('div', { className: 'form-group' },
+              React.createElement('label', { className: 'form-label' }, 'Order notes (optional)'),
+              React.createElement('textarea', { className: 'form-input', placeholder: 'Any special instructions…', value: form.notes, onChange: e => setForm(f => ({ ...f, notes: e.target.value })), rows: 3, style: { resize: 'vertical' } })
+            )
+          ),
+          error && React.createElement('div', { className: 'alert alert-error', style: { marginTop: 16 } }, error),
+          React.createElement('button', { className: 'btn-full btn-accent', style: { marginTop: 20 }, onClick: submit, disabled: loading }, loading ? 'Placing order…' : '✓ Place Order')
+        ),
+        React.createElement('div', { className: 'checkout-card' },
+          React.createElement('h3', null, '🛒 Order Summary'),
+          cart.items.map(item => React.createElement('div', { key: item._id, className: 'order-summary-item' },
+            React.createElement('span', null, `${item.product?.name || 'Product'} × ${item.quantity}`),
+            React.createElement('span', null, `$${(item.price * item.quantity).toFixed(2)}`)
+          )),
+          React.createElement('div', { style: { marginTop: 16 } },
+            React.createElement('div', { className: 'cart-row' }, React.createElement('span', null, 'Subtotal'), React.createElement('span', null, `$${cart.total.toFixed(2)}`)),
+            React.createElement('div', { className: 'cart-row' }, React.createElement('span', null, 'Shipping'), React.createElement('span', null, shipping === 0 ? 'FREE' : `$${shipping.toFixed(2)}`)),
+            React.createElement('div', { className: 'cart-row' }, React.createElement('span', null, 'Tax'), React.createElement('span', null, `$${tax.toFixed(2)}`)),
+            React.createElement('div', { className: 'cart-row total' }, React.createElement('span', null, 'Total'), React.createElement('span', null, `$${total.toFixed(2)}`))
+          )
+        )
+      )
+    )
+  );
+};
+
+// ─── ADMIN PAGE ───
+const AdminPage = () => {
+  const { user } = useAuth();
+  const { addToast } = useToast();
+  const [tab, setTab] = useState('dashboard');
+  const [stats, setStats] = useState({});
+  const [orders, setOrders] = useState([]);
+  const [products, setProducts] = useState([]);
+  const [users, setUsers] = useState([]);
+  const [recentOrders, setRecentOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [editProduct, setEditProduct] = useState(null);
+  const [productForm, setProductForm] = useState({ name: '', description: '', price: '', category: 'Electronics', brand: '', stock: '', images: [''], comparePrice: '', sku: '' });
+
+  useEffect(() => {
+    if (tab === 'dashboard') {
+      api('/admin/dashboard').then(d => { setStats(d.stats || {}); setRecentOrders(d.recentOrders || []); setLoading(false); }).catch(() => setLoading(false));
+    } else if (tab === 'orders') {
+      api('/admin/orders?limit=50').then(d => { setOrders(d.orders || []); setLoading(false); }).catch(() => setLoading(false));
+    } else if (tab === 'products') {
+      api('/products?limit=50').then(d => { setProducts(d.products || []); setLoading(false); }).catch(() => setLoading(false));
+    } else if (tab === 'users') {
+      api('/admin/users').then(d => { setUsers(d.users || []); setLoading(false); }).catch(() => setLoading(false));
+    }
+    setLoading(true);
+  }, [tab]);
+
+  if (!user || user.role !== 'admin') return React.createElement('div', { className: 'container page-section loading' }, '🔒 Admin access required.');
+
+  const updateOrderStatus = async (id, status) => {
+    try {
+      await api(`/admin/orders/${id}/status`, { method: 'PUT', body: { status } });
+      setOrders(o => o.map(x => x._id === id ? { ...x, status } : x));
+      addToast(`Order status updated to ${status}`);
+    } catch (e) { addToast(e.message, 'error'); }
+  };
+
+  const saveProduct = async () => {
+    try {
+      const body = { ...productForm, price: Number(productForm.price), comparePrice: Number(productForm.comparePrice), stock: Number(productForm.stock), images: productForm.images.filter(Boolean) };
+      if (editProduct) {
+        await api(`/products/${editProduct._id}`, { method: 'PUT', body });
+        addToast('Product updated!');
+      } else {
+        await api('/products', { method: 'POST', body });
+        addToast('Product created!');
+      }
+      setEditProduct(null);
+      setProductForm({ name: '', description: '', price: '', category: 'Electronics', brand: '', stock: '', images: [''], comparePrice: '', sku: '' });
+      api('/products?limit=50').then(d => setProducts(d.products || []));
+    } catch (e) { addToast(e.message, 'error'); }
+  };
+
+  const deleteProduct = async (id) => {
+    if (!confirm('Delete this product?')) return;
+    try { await api(`/products/${id}`, { method: 'DELETE' }); setProducts(p => p.filter(x => x._id !== id)); addToast('Product deleted'); } catch (e) { addToast(e.message, 'error'); }
+  };
+
+  const navItem = (id, label, icon) => React.createElement('div', { className: `admin-nav-item ${tab === id ? 'active' : ''}`, onClick: () => setTab(id) }, icon, ' ', label);
+
+  return React.createElement('div', { className: 'admin-layout' },
+    React.createElement('div', { className: 'admin-sidebar' },
+      React.createElement('div', { className: 'admin-sidebar-title' }, 'Admin'),
+      navItem('dashboard', 'Dashboard', '📊'),
+      navItem('orders', 'Orders', '📦'),
+      navItem('products', 'Products', '🏪'),
+      navItem('users', 'Users', '👥')
+    ),
+    React.createElement('div', { className: 'admin-content' },
+      tab === 'dashboard' && React.createElement('div', null,
+        React.createElement('div', { className: 'admin-page-title' }, 'Dashboard'),
+        React.createElement('div', { className: 'stats-grid' },
+          [['Total Revenue', `$${(stats.totalRevenue || 0).toFixed(2)}`, ''], ['Orders', stats.totalOrders || 0, ''], ['Products', stats.totalProducts || 0, ''], ['Customers', stats.totalUsers || 0, '']].map(([label, value, sub]) =>
+            React.createElement('div', { key: label, className: 'stat-card' },
+              React.createElement('div', { className: 'stat-label' }, label),
+              React.createElement('div', { className: 'stat-value' }, value),
+              sub && React.createElement('div', { className: 'stat-sub' }, sub)
+            )
+          )
+        ),
+        React.createElement('h3', { style: { marginBottom: 16, fontWeight: 800 } }, 'Recent Orders'),
+        React.createElement('div', { className: 'data-table' },
+          React.createElement('table', null,
+            React.createElement('thead', null, React.createElement('tr', null, ['Order', 'Customer', 'Total', 'Status'].map(h => React.createElement('th', { key: h }, h)))),
+            React.createElement('tbody', null,
+              recentOrders.map(o => React.createElement('tr', { key: o._id },
+                React.createElement('td', null, React.createElement('span', { style: { fontFamily: 'var(--mono)', fontSize: '.8rem' } }, o.orderNumber || o._id.slice(-8))),
+                React.createElement('td', null, o.user?.name),
+                React.createElement('td', null, `$${o.totalPrice?.toFixed(2)}`),
+                React.createElement('td', null, React.createElement('span', { className: `status-badge status-${o.status}` }, o.status))
+              ))
+            )
+          )
+        )
+      ),
+
+      tab === 'orders' && React.createElement('div', null,
+        React.createElement('div', { className: 'admin-page-title' }, `Orders (${orders.length})`),
+        React.createElement('div', { className: 'data-table' },
+          React.createElement('table', null,
+            React.createElement('thead', null, React.createElement('tr', null, ['Order #', 'Customer', 'Items', 'Total', 'Date', 'Status', 'Action'].map(h => React.createElement('th', { key: h }, h)))),
+            React.createElement('tbody', null,
+              orders.map(o => React.createElement('tr', { key: o._id },
+                React.createElement('td', null, React.createElement('span', { style: { fontFamily: 'var(--mono)', fontSize: '.8rem' } }, o.orderNumber || o._id.slice(-8))),
+                React.createElement('td', null, o.user?.name),
+                React.createElement('td', null, o.orderItems?.length),
+                React.createElement('td', null, React.createElement('strong', null, `$${o.totalPrice?.toFixed(2)}`)),
+                React.createElement('td', null, new Date(o.createdAt).toLocaleDateString()),
+                React.createElement('td', null, React.createElement('span', { className: `status-badge status-${o.status}` }, o.status)),
+                React.createElement('td', null,
+                  React.createElement('select', { className: 'status-select', value: o.status, onChange: e => updateOrderStatus(o._id, e.target.value) },
+                    ['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled', 'Refunded'].map(s => React.createElement('option', { key: s, value: s }, s))
+                  )
+                )
+              ))
+            )
+          )
+        )
+      ),
+
+      tab === 'products' && React.createElement('div', null,
+        React.createElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 } },
+          React.createElement('div', { className: 'admin-page-title', style: { margin: 0 } }, `Products (${products.length})`),
+          React.createElement('button', { className: 'nav-btn nav-btn-primary', onClick: () => { setEditProduct({}); setProductForm({ name: '', description: '', price: '', category: 'Electronics', brand: '', stock: '', images: [''], comparePrice: '', sku: '' }); } }, '+ Add Product')
+        ),
+        editProduct !== null && React.createElement('div', { className: 'checkout-card', style: { marginBottom: 24 } },
+          React.createElement('h3', null, editProduct._id ? 'Edit Product' : 'New Product'),
+          React.createElement('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 } },
+            ...['name', 'brand', 'sku'].map(f => React.createElement('div', { key: f, className: 'form-group' },
+              React.createElement('label', { className: 'form-label' }, f.charAt(0).toUpperCase() + f.slice(1)),
+              React.createElement('input', { className: 'form-input', value: productForm[f], onChange: e => setProductForm(p => ({ ...p, [f]: e.target.value })) })
+            )),
+            React.createElement('div', { className: 'form-group' },
+              React.createElement('label', { className: 'form-label' }, 'Category'),
+              React.createElement('select', { className: 'form-input', value: productForm.category, onChange: e => setProductForm(p => ({ ...p, category: e.target.value })) },
+                ['Electronics', 'Clothing', 'Books', 'Home & Garden', 'Sports', 'Beauty', 'Toys', 'Food', 'Other'].map(c => React.createElement('option', { key: c, value: c }, c))
+              )
+            ),
+            ...['price', 'comparePrice', 'stock'].map(f => React.createElement('div', { key: f, className: 'form-group' },
+              React.createElement('label', { className: 'form-label' }, f === 'comparePrice' ? 'Compare Price' : f.charAt(0).toUpperCase() + f.slice(1)),
+              React.createElement('input', { className: 'form-input', type: 'number', value: productForm[f], onChange: e => setProductForm(p => ({ ...p, [f]: e.target.value })) })
+            ))
+          ),
+          React.createElement('div', { className: 'form-group' },
+            React.createElement('label', { className: 'form-label' }, 'Description'),
+            React.createElement('textarea', { className: 'form-input', rows: 3, value: productForm.description, onChange: e => setProductForm(p => ({ ...p, description: e.target.value })), style: { resize: 'vertical' } })
+          ),
+          React.createElement('div', { className: 'form-group' },
+            React.createElement('label', { className: 'form-label' }, 'Image URL'),
+            React.createElement('input', { className: 'form-input', value: productForm.images[0], onChange: e => setProductForm(p => ({ ...p, images: [e.target.value] })), placeholder: 'https://…' })
+          ),
+          React.createElement('div', { style: { display: 'flex', gap: 8, marginTop: 8 } },
+            React.createElement('button', { className: 'btn-full btn-accent', onClick: saveProduct }, editProduct._id ? 'Update Product' : 'Create Product'),
+            React.createElement('button', { className: 'btn-full btn-outline', onClick: () => setEditProduct(null) }, 'Cancel')
+          )
+        ),
+        React.createElement('div', { className: 'data-table' },
+          React.createElement('table', null,
+            React.createElement('thead', null, React.createElement('tr', null, ['Product', 'Category', 'Price', 'Stock', 'Rating', 'Actions'].map(h => React.createElement('th', { key: h }, h)))),
+            React.createElement('tbody', null,
+              products.map(p => React.createElement('tr', { key: p._id },
+                React.createElement('td', null,
+                  React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: 10 } },
+                    p.images?.[0] && React.createElement('img', { src: p.images[0], style: { width: 36, height: 36, borderRadius: 6, objectFit: 'cover' } }),
+                    React.createElement('span', { style: { fontWeight: 600, fontSize: '.875rem' } }, p.name)
+                  )
+                ),
+                React.createElement('td', null, p.category),
+                React.createElement('td', null, `$${p.price.toFixed(2)}`),
+                React.createElement('td', null, React.createElement('span', { style: { color: p.stock <= 10 ? 'var(--danger)' : 'var(--success)', fontWeight: 700 } }, p.stock)),
+                React.createElement('td', null, `${p.rating.toFixed(1)} ⭐`),
+                React.createElement('td', null,
+                  React.createElement('div', { className: 'admin-table-actions' },
+                    React.createElement('button', { className: 'btn-sm btn-sm-outline', onClick: () => { setEditProduct(p); setProductForm({ name: p.name, description: p.description, price: p.price, category: p.category, brand: p.brand || '', stock: p.stock, images: p.images?.length ? p.images : [''], comparePrice: p.comparePrice || '', sku: p.sku || '' }); } }, 'Edit'),
+                    React.createElement('button', { className: 'btn-sm btn-sm-danger', onClick: () => deleteProduct(p._id) }, 'Delete')
+                  )
+                )
+              ))
+            )
+          )
+        )
+      ),
+
+      tab === 'users' && React.createElement('div', null,
+        React.createElement('div', { className: 'admin-page-title' }, `Users (${users.length})`),
+        React.createElement('div', { className: 'data-table' },
+          React.createElement('table', null,
+            React.createElement('thead', null, React.createElement('tr', null, ['Name', 'Email', 'Role', 'Joined', 'Action'].map(h => React.createElement('th', { key: h }, h)))),
+            React.createElement('tbody', null,
+              users.map(u => React.createElement('tr', { key: u._id },
+                React.createElement('td', null, React.createElement('strong', null, u.name)),
+                React.createElement('td', null, u.email),
+                React.createElement('td', null, React.createElement('span', { className: `status-badge ${u.role === 'admin' ? 'status-Processing' : 'status-Delivered'}` }, u.role)),
+                React.createElement('td', null, new Date(u.createdAt).toLocaleDateString()),
+                React.createElement('td', null,
+                  React.createElement('select', { className: 'status-select', value: u.role, onChange: async e => {
+                    try { await api(`/admin/users/${u._id}/role`, { method: 'PUT', body: { role: e.target.value } }); setUsers(us => us.map(x => x._id === u._id ? { ...x, role: e.target.value } : x)); addToast('Role updated'); } catch(err) { addToast(err.message, 'error'); }
+                  }}, React.createElement('option', { value: 'user' }, 'user'), React.createElement('option', { value: 'admin' }, 'admin'))
+                )
+              ))
+            )
+          )
+        )
+      )
+    )
+  );
+};
+
+// ─── APP ROOT ───
+function App() {
+  const [page, setPage] = useState('home');
+  const [authOpen, setAuthOpen] = useState(null);
+  const [productId, setProductId] = useState(null);
+  const { user } = useAuth();
+  const { addToast } = useToast();
+  const { addToCart, setCartOpen } = useCart();
+
+  useEffect(() => {
+    window.__setPage = setPage;
+    window.__setProductId = id => { setProductId(id); };
+    window.__setSearch = () => {};
+  }, []);
+
+  const handleAddCart = async (productId, qty = 1) => {
+    const result = await addToCart(productId, qty).catch(e => { addToast(e.message, 'error'); return 'error'; });
+    if (result === 'login') { setAuthOpen('login'); addToast('Sign in to add items to cart', 'info'); }
+    else if (result === 'ok') { addToast('Added to cart! 🛒'); }
+  };
+
+  const renderPage = () => {
+    switch (page) {
+      case 'home': return React.createElement(HomePage, { setPage, onAddCart: handleAddCart });
+      case 'catalog': return React.createElement(CatalogPage, { setPage, onAddCart: handleAddCart });
+      case 'product': return React.createElement(ProductDetailPage, { productId, setPage, onAddCart: handleAddCart });
+      case 'orders': return React.createElement(OrdersPage, { setPage });
+      case 'checkout': return React.createElement(CheckoutPage, { setPage });
+      case 'admin': return React.createElement(AdminPage, null);
+      default: return React.createElement(HomePage, { setPage, onAddCart: handleAddCart });
+    }
+  };
+
+  return React.createElement('div', null,
+    React.createElement(Navbar, { page, setPage, authOpen, setAuthOpen }),
+    React.createElement('main', null, renderPage()),
+    React.createElement(CartPanel, null),
+    authOpen && React.createElement(AuthModal, { mode: authOpen, onClose: () => setAuthOpen(null), onSwitch: () => setAuthOpen(authOpen === 'login' ? 'register' : 'login') })
+  );
+}
+
+// ─── ROOT RENDER ───
+const rootEl = document.getElementById('root');
+const root = ReactDOM.createRoot(rootEl);
+root.render(
+  React.createElement(AuthProvider, null,
+    React.createElement(ToastProvider, null,
+      React.createElement(CartProvider, null,
+        React.createElement(App, null)
+      )
+    )
+  )
+);
+</script>
+</body>
+</html>
